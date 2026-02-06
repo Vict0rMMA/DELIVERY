@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVP Delivery Local - Medellín</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🚚 MVP Delivery Local</h1>
+            <div class="nav-links">
+                <a href="/" class="active">Inicio</a>
+                <a href="/delivery">Delivery</a>
+                <a href="/jumbo">Productos Jumbo</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h2>Delivery para Negocios de Barrio</h2>
+            <p>Pedidos rápidos desde negocios locales en Medellín</p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card" onclick="window.location.href='/delivery'" style="cursor: pointer;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <h3>📍 Negocios Locales</h3>
+                    <span style="font-size: 2rem;" id="businesses-count">-</span>
+                </div>
+                <p>Restaurantes, tiendas, farmacias y más</p>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #2a2a2a;">
+                    <span style="color: #D4AF37; font-weight: 600; font-size: 0.9rem;">Ver todos los negocios →</span>
+                </div>
+            </div>
+            <div class="feature-card" onclick="showCouriersInfo()" style="cursor: pointer;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <h3>🚚 Entrega Rápida</h3>
+                    <span style="font-size: 2rem;" id="couriers-count">-</span>
+                </div>
+                <p>Repartidores disponibles en tu zona</p>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #2a2a2a;">
+                    <span style="color: #D4AF37; font-weight: 600; font-size: 0.9rem;">Ver repartidores →</span>
+                </div>
+            </div>
+            <div class="feature-card" onclick="window.location.href='/checkout'" style="cursor: pointer;">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                    <h3>💳 Pagos Simples</h3>
+                    <span style="font-size: 1.5rem;">💵💳</span>
+                </div>
+                <p>Efectivo o tarjeta, tú eliges</p>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #2a2a2a;">
+                    <span style="color: #D4AF37; font-weight: 600; font-size: 0.9rem;">Métodos de pago →</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-section">
+            <h2>Mapa de Negocios - Medellín</h2>
+            <p>Explora los negocios disponibles en tu zona</p>
+            <div id="map" style="height: 600px; width: 100%; border-radius: 16px; margin-top: 1rem;"></div>
+            <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; padding: 1rem; background: var(--dark-card); border-radius: 12px; border: 1px solid #2a2a2a;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <div style="width: 20px; height: 20px; background: var(--gold-gradient); border-radius: 50%; border: 2px solid var(--dark-card); box-shadow: 0 2px 5px rgba(212, 175, 55, 0.3);"></div>
+                    <span style="color: #ffffff; font-weight: 600;">Negocios</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <div style="width: 20px; height: 20px; background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%); border-radius: 50%; border: 2px solid var(--dark-card); box-shadow: 0 2px 5px rgba(212, 175, 55, 0.3);"></div>
+                    <span style="color: #ffffff; font-weight: 600;">Repartidores</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar mapa centrado en Medellín con zoom mejorado
+        const map = L.map('map', {
+            zoomControl: true,
+            scrollWheelZoom: true
+        }).setView([6.2476, -75.5658], 13);
+
+        // Estilo de mapa moderno - CartoDB Positron (más limpio y moderno)
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 20
+        }).addTo(map);
+        
+        // Agregar control de escala
+        L.control.scale({
+            position: 'bottomleft',
+            metric: true,
+            imperial: false
+        }).addTo(map);
+
+        // Crear grupos de marcadores para clustering
+        const businessMarkers = L.markerClusterGroup({
+            chunkedLoading: true,
+            spiderfyOnMaxZoom: true,
+            showCoverageOnHover: false,
+            zoomToBoundsOnClick: true
+        });
+
+        const courierMarkers = L.layerGroup();
+
+        // Iconos personalizados modernos con animaciones para negocios
+        const businessIcon = L.divIcon({
+            className: 'custom-business-icon',
+            html: `
+                <div style="
+                    background: linear-gradient(135deg, #00D9A5 0%, #00C896 100%);
+                    width: 48px;
+                    height: 48px;
+                    border-radius: 50%;
+                    border: 4px solid white;
+                    box-shadow: 0 4px 15px rgba(0, 217, 165, 0.4), 0 0 0 3px rgba(0, 217, 165, 0.1);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    font-weight: bold;
+                    font-size: 22px;
+                    position: relative;
+                    animation: pulse 2s infinite;
+                ">
+                    🏪
+                </div>
+                <style>
+                    @keyframes pulse {
+                        0% { transform: scale(1); box-shadow: 0 4px 15px rgba(0, 217, 165, 0.4), 0 0 0 3px rgba(0, 217, 165, 0.1); }
+                        50% { transform: scale(1.05); box-shadow: 0 6px 20px rgba(0, 217, 165, 0.6), 0 0 0 6px rgba(0, 217, 165, 0.2); }
+                        100% { transform: scale(1); box-shadow: 0 4px 15px rgba(0, 217, 165, 0.4), 0 0 0 3px rgba(0, 217, 165, 0.1); }
+                    }
+                </style>
+            `,
+            iconSize: [48, 48],
+            iconAnchor: [24, 24],
+            popupAnchor: [0, -24]
+        });
+
+        // Iconos personalizados modernos para repartidores
+        const courierIcon = L.divIcon({
+            className: 'custom-courier-icon',
+            html: `
+                <div style="
+                    background: linear-gradient(135deg, #FF6B9D 0%, #FF5A8A 100%);
+                    width: 42px;
+                    height: 42px;
+                    border-radius: 50%;
+                    border: 4px solid white;
+                    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4), 0 0 0 3px rgba(255, 107, 157, 0.1);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    font-weight: bold;
+                    font-size: 20px;
+                    animation: bounce 2s infinite;
+                ">
+                    🚚
+                </div>
+                <style>
+                    @keyframes bounce {
+                        0%, 100% { transform: translateY(0); }
+                        50% { transform: translateY(-5px); }
+                    }
+                </style>
+            `,
+            iconSize: [42, 42],
+            iconAnchor: [21, 21],
+            popupAnchor: [0, -21]
+        });
+
+        // Cargar estadísticas para las tarjetas
+        fetch('/api/delivery/businesses')
+            .then(res => res.json())
+            .then(data => {
+                const businessesCount = data.businesses ? data.businesses.length : 0;
+                document.getElementById('businesses-count').textContent = businessesCount;
+                
+                if (data.businesses && data.businesses.length > 0) {
+                    data.businesses.forEach(business => {
+                        const marker = L.marker([business.latitude, business.longitude], {
+                            icon: businessIcon
+                        });
+                        
+                        const isOpen = business.is_open ? '<span class="badge badge-success">Abierto</span>' : '<span class="badge badge-warning">Cerrado</span>';
+                        
+                        marker.bindPopup(`
+                            <div style="min-width: 280px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                                <div style="
+                                    background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
+                                    color: #0a0a0a;
+                                    padding: 1rem;
+                                    border-radius: 12px 12px 0 0;
+                                    margin: -12px -12px 1rem -12px;
+                                ">
+                                    <h3 style="margin: 0; font-size: 1.3rem; font-weight: 700;">${business.name}</h3>
+                                    <p style="margin: 0.5rem 0 0 0; opacity: 0.9; font-size: 0.9rem;">${business.category}</p>
+                                </div>
+                                <div style="padding: 0.5rem 0;">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                                        <span style="font-size: 1.2rem;">📍</span>
+                                        <span style="color: #b8b8b8; font-size: 0.9rem;">${business.address}</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                                        <span style="font-size: 1.2rem;">⭐</span>
+                                        <span style="color: #b8b8b8; font-size: 0.9rem;"><strong style="color: #D4AF37;">${business.rating}</strong> rating</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                                        <span style="font-size: 1.2rem;">⏱️</span>
+                                        <span style="color: #D4AF37; font-weight: 600; font-size: 0.9rem;">${business.delivery_time} min</span>
+                                    </div>
+                                    <div style="margin: 1rem 0 0 0;">
+                                        ${isOpen}
+                                    </div>
+                                    <a href="/delivery" style="display: inline-block; margin-top: 1rem; padding: 0.6rem 1.2rem; background: var(--gold-gradient); color: var(--dark-bg); text-decoration: none; border-radius: 25px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); transition: all 0.3s;">Ver productos →</a>
+                                </div>
+                            </div>
+                        `, {
+                            maxWidth: 300,
+                            className: 'custom-popup'
+                        });
+                        
+                        businessMarkers.addLayer(marker);
+                    });
+                    
+                    map.addLayer(businessMarkers);
+                }
+            })
+            .catch(error => {
+                console.error('Error cargando negocios:', error);
+            });
+
+        // Cargar y mostrar repartidores
+        fetch('/api/couriers/available')
+            .then(res => res.json())
+            .then(data => {
+                const couriersCount = data.couriers ? data.couriers.length : 0;
+                document.getElementById('couriers-count').textContent = couriersCount;
+                
+                if (data.couriers && data.couriers.length > 0) {
+                    data.couriers.forEach(courier => {
+                        const marker = L.marker([courier.lat, courier.lng], {
+                            icon: courierIcon
+                        });
+                        
+                        marker.bindPopup(`
+                            <div style="min-width: 250px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+                                <div style="
+                                    background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
+                                    color: #0a0a0a;
+                                    padding: 1rem;
+                                    border-radius: 12px 12px 0 0;
+                                    margin: -12px -12px 1rem -12px;
+                                ">
+                                    <h4 style="margin: 0; font-size: 1.2rem; font-weight: 700;">🚚 ${courier.name}</h4>
+                                </div>
+                                <div style="padding: 0.5rem 0;">
+                                    <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                                        <span style="font-size: 1.1rem;">🗺️</span>
+                                        <span style="color: #b8b8b8; font-size: 0.9rem;"><strong style="color: #D4AF37;">Zona:</strong> ${courier.zone}</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                                        <span style="font-size: 1.1rem;">🚗</span>
+                                        <span style="color: #b8b8b8; font-size: 0.9rem;"><strong style="color: #D4AF37;">Vehículo:</strong> ${courier.vehicle}</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0;">
+                                        <span style="font-size: 1.1rem;">⭐</span>
+                                        <span style="color: #b8b8b8; font-size: 0.9rem;"><strong style="color: #D4AF37;">Rating:</strong> ${courier.rating}</span>
+                                    </div>
+                                    <div style="margin: 1rem 0 0 0;">
+                                        <span style="background: var(--gold-gradient); color: var(--dark-bg); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block;">✓ Disponible</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `, {
+                            maxWidth: 280,
+                            className: 'custom-popup'
+                        });
+                        
+                        courierMarkers.addLayer(marker);
+                    });
+                    
+                    map.addLayer(courierMarkers);
+                }
+            })
+            .catch(error => {
+                console.error('Error cargando repartidores:', error);
+            });
+
+        // Agregar control de capas
+        const baseMaps = {
+            "Mapa": L.tileLayer('https://{s}.tile.openstreetmap.org/{s}/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors',
+                maxZoom: 19
+            })
+        };
+
+        const overlayMaps = {
+            "Negocios": businessMarkers,
+            "Repartidores": courierMarkers
+        };
+
+        L.control.layers(baseMaps, overlayMaps).addTo(map);
+        
+        // Función para mostrar información de repartidores
+        function showCouriersInfo() {
+            fetch('/api/couriers/available')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.couriers && data.couriers.length > 0) {
+                        const couriersList = data.couriers.map(c => 
+                            `• ${c.name} - ${c.zone} (${c.vehicle}) - ⭐ ${c.rating}`
+                        ).join('\n');
+                        
+                        if (typeof showAlert !== 'undefined') {
+                            showAlert(
+                                `Repartidores disponibles:\n\n${couriersList}\n\nTotal: ${data.couriers.length} repartidores activos`,
+                                'info',
+                                '🚚 Repartidores Disponibles'
+                            );
+                        } else {
+                            alert(`Repartidores disponibles:\n\n${couriersList}`);
+                        }
+                    } else {
+                        if (typeof showAlert !== 'undefined') {
+                            showAlert('No hay repartidores disponibles en este momento', 'warning', 'Sin Repartidores');
+                        } else {
+                            alert('No hay repartidores disponibles');
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    if (typeof showAlert !== 'undefined') {
+                        showAlert('Error al cargar información de repartidores', 'error', 'Error');
+                    }
+                });
+        }
+    </script>
+    <script src="/static/alerts.js"></script>
+</body>
+</html>

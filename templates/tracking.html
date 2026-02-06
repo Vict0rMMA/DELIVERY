@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento de Pedidos - MVP Delivery</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/alerts.js"></script>
+    <style>
+        body {
+            background: var(--dark-bg);
+            color: var(--text-dark);
+        }
+        .tracking-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .search-section {
+            background: var(--dark-card);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .search-section h2 {
+            color: #D4AF37;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        .search-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .search-form input {
+            flex: 1;
+            padding: 1rem;
+            background: var(--darker-card);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+        .search-form input:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        .search-form button {
+            padding: 1rem 2rem;
+            background: var(--gold-gradient);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .search-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+        .orders-section {
+            display: grid;
+            gap: 1.5rem;
+        }
+        .order-card {
+            background: var(--dark-card);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+        .order-card:hover {
+            border-color: #D4AF37;
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.25);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #2a2a2a;
+        }
+        .order-info h3 {
+            color: #D4AF37;
+            margin: 0 0 0.5rem 0;
+            font-size: 1.5rem;
+        }
+        .order-info p {
+            color: #b8b8b8;
+            margin: 0.3rem 0;
+        }
+        .order-status-badge {
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .status-pendiente {
+            background: #ff4444;
+            color: white;
+        }
+        .status-preparando {
+            background: #FFD700;
+            color: var(--dark-bg);
+        }
+        .status-en_camino {
+            background: var(--gold-gradient);
+            color: var(--dark-bg);
+        }
+        .status-entregado {
+            background: #00b894;
+            color: white;
+        }
+        .status-cancelado {
+            background: #636e72;
+            color: white;
+        }
+        .tracking-timeline {
+            margin: 2rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #2a2a2a;
+        }
+        .timeline-line.active {
+            background: var(--gold-gradient);
+        }
+        .timeline-step {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+        .timeline-step:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -1.5rem;
+            top: 0.3rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #2a2a2a;
+            border: 3px solid var(--dark-card);
+            z-index: 2;
+        }
+        .timeline-dot.active {
+            background: #D4AF37;
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.3);
+        }
+        .timeline-dot.completed {
+            background: #00b894;
+        }
+        .timeline-content h4 {
+            color: #ffffff;
+            margin: 0 0 0.3rem 0;
+            font-size: 1.1rem;
+        }
+        .timeline-content p {
+            color: #b8b8b8;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        .timeline-content.active h4 {
+            color: #D4AF37;
+        }
+        .order-products {
+            margin: 1.5rem 0;
+        }
+        .order-products h4 {
+            color: #D4AF37;
+            margin-bottom: 1rem;
+        }
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem;
+            background: var(--darker-card);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        .product-item-name {
+            color: #ffffff;
+        }
+        .product-item-quantity {
+            color: #b8b8b8;
+        }
+        .product-item-price {
+            color: #D4AF37;
+            font-weight: 700;
+        }
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #2a2a2a;
+        }
+        .order-total {
+            font-size: 1.5rem;
+            color: #D4AF37;
+            font-weight: 700;
+        }
+        .estimated-time {
+            color: #b8b8b8;
+            font-size: 0.9rem;
+        }
+        .estimated-time strong {
+            color: #D4AF37;
+        }
+        .no-orders {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #b8b8b8;
+        }
+        .no-orders-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+        .delivery-person-info {
+            background: var(--darker-card);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            border-left: 4px solid #D4AF37;
+        }
+        .delivery-person-info h5 {
+            color: #D4AF37;
+            margin: 0 0 0.5rem 0;
+        }
+        .delivery-person-info p {
+            color: #b8b8b8;
+            margin: 0.3rem 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🚚 MVP Delivery Local</h1>
+            <div class="nav-links">
+                <a href="/">Inicio</a>
+                <a href="/delivery">Delivery</a>
+                <a href="/jumbo">Productos Jumbo</a>
+                <a href="/tracking" class="active">Seguimiento</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="tracking-container">
+        <div class="search-section">
+            <h2>📦 Seguimiento de Pedidos</h2>
+            <p style="color: #b8b8b8; margin-bottom: 1.5rem;">Ingresa tu número de teléfono para ver el estado de tus pedidos</p>
+            <p style="color: #D4AF37; font-size: 0.9rem; margin-bottom: 1rem;">💡 Recibirás notificaciones por SMS cuando cambie el estado de tu pedido</p>
+            <form class="search-form" onsubmit="searchOrders(event)">
+                <input 
+                    type="tel" 
+                    id="phone-input" 
+                    placeholder="Ej: +57 300 1234567" 
+                    required
+                    value=""
+                >
+                <button type="submit">Buscar Pedidos</button>
+            </form>
+        </div>
+
+        <div class="orders-section" id="orders-section">
+            <div class="no-orders" id="no-orders">
+                <div class="no-orders-icon">📦</div>
+                <h3 style="color: #D4AF37;">Ingresa tu teléfono para buscar pedidos</h3>
+                <p>Verás el estado de todos tus pedidos y podrás rastrearlos en tiempo real</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPhone = '';
+        let refreshInterval = null;
+
+        function searchOrders(event) {
+            event.preventDefault();
+            const phone = document.getElementById('phone-input').value.trim();
+            if (!phone) {
+                if (typeof showAlert !== 'undefined') {
+                    showAlert('Por favor ingresa tu número de teléfono', 'warning', 'Teléfono Requerido');
+                }
+                return;
+            }
+            
+            currentPhone = phone;
+            loadOrders(phone);
+            
+            // Actualizar cada 5 segundos para seguimiento en tiempo real
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+            }
+            refreshInterval = setInterval(() => {
+                loadOrders(phone);
+            }, 5000);
+            
+            // Mostrar notificación de actualización automática
+            if (typeof showNotification !== 'undefined') {
+                showNotification('Actualización automática cada 5 segundos');
+            }
+        }
+
+        async function loadOrders(phone) {
+            try {
+                const response = await fetch(`/api/delivery/orders/by-phone/${encodeURIComponent(phone)}`);
+                const data = await response.json();
+                
+                const ordersSection = document.getElementById('orders-section');
+                const noOrders = document.getElementById('no-orders');
+                
+                if (data.orders.length === 0) {
+                    noOrders.innerHTML = `
+                        <div class="no-orders-icon">📭</div>
+                        <h3 style="color: #D4AF37;">No se encontraron pedidos</h3>
+                        <p>No hay pedidos asociados a este número de teléfono</p>
+                    `;
+                    noOrders.style.display = 'block';
+                    ordersSection.innerHTML = '';
+                    return;
+                }
+                
+                noOrders.style.display = 'none';
+                ordersSection.innerHTML = '';
+                
+                data.orders.forEach(order => {
+                    const orderCard = createOrderCard(order);
+                    ordersSection.appendChild(orderCard);
+                });
+                
+            } catch (error) {
+                console.error('Error cargando pedidos:', error);
+                if (typeof showAlert !== 'undefined') {
+                    showAlert('Error al cargar los pedidos. Por favor intenta nuevamente.', 'error', 'Error');
+                }
+            }
+        }
+
+        function createOrderCard(order) {
+            const card = document.createElement('div');
+            card.className = 'order-card';
+            
+            const statusClass = `status-${order.status}`;
+            const statusText = {
+                'pendiente': '⏳ Pendiente',
+                'preparando': '👨‍🍳 Preparando',
+                'en_camino': '🚚 En Camino',
+                'entregado': '✅ Entregado',
+                'cancelado': '❌ Cancelado'
+            };
+            
+            const timeline = createTimeline(order);
+            const products = createProductsList(order.products);
+            const deliveryInfo = order.delivery_person ? createDeliveryInfo(order) : '';
+            
+            card.innerHTML = `
+                <div class="order-header">
+                    <div class="order-info">
+                        <h3>Pedido #${order.id}</h3>
+                        <p><strong>Negocio:</strong> ${order.business_name}</p>
+                        <p><strong>Fecha:</strong> ${formatDate(order.created_at)}</p>
+                        <p><strong>Dirección:</strong> ${order.customer_address}</p>
+                    </div>
+                    <div class="order-status-badge ${statusClass}">
+                        ${statusText[order.status] || order.status}
+                    </div>
+                </div>
+                
+                ${timeline}
+                
+                <div class="order-products">
+                    <h4>🛒 Productos</h4>
+                    ${products}
+                </div>
+                
+                ${deliveryInfo}
+                
+                <div class="order-footer">
+                    <div>
+                        <div class="order-total">Total: $${order.total.toLocaleString()}</div>
+                        <div class="estimated-time">
+                            <strong>Tiempo estimado:</strong> ${order.estimated_time} minutos
+                            ${order.status === 'en_camino' ? '<br><span style="color: #D4AF37; font-weight: 600;">⏱️ Llegando pronto...</span>' : ''}
+                        </div>
+                    </div>
+                    <div>
+                        <p style="color: #b8b8b8; margin: 0;">
+                            <strong style="color: #D4AF37;">Distancia:</strong> ${order.distance_km} km
+                        </p>
+                        <p style="color: #b8b8b8; margin: 0.3rem 0 0 0;">
+                            <strong style="color: #D4AF37;">Pago:</strong> ${order.payment_method === 'tarjeta' ? 'Tarjeta' : 'Efectivo'} - ${order.payment_status}
+                        </p>
+                        ${order.status === 'entregado' ? '<p style="color: #00b894; margin: 0.5rem 0 0 0; font-weight: 600;">✅ Pedido entregado exitosamente</p>' : ''}
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function createTimeline(order) {
+            const steps = [
+                { key: 'pendiente', label: 'Pedido Recibido', description: 'Tu pedido ha sido recibido y está siendo procesado' },
+                { key: 'preparando', label: 'En Preparación', description: 'El negocio está preparando tu pedido' },
+                { key: 'en_camino', label: 'En Camino', description: order.delivery_person ? `Repartidor: ${order.delivery_person}` : 'Tu pedido está en camino' },
+                { key: 'entregado', label: 'Entregado', description: 'Tu pedido ha sido entregado exitosamente' }
+            ];
+            
+            const statusOrder = ['pendiente', 'preparando', 'en_camino', 'entregado'];
+            const currentIndex = statusOrder.indexOf(order.status);
+            const progressPercent = currentIndex >= 0 ? ((currentIndex + 1) / statusOrder.length) * 100 : 0;
+            
+            let timelineHTML = '<div class="tracking-timeline">';
+            if (currentIndex >= 0) {
+                timelineHTML += `<div class="timeline-line" style="background: linear-gradient(to bottom, #D4AF37 0%, #D4AF37 ${progressPercent}%, #2a2a2a ${progressPercent}%);"></div>`;
+            } else {
+                timelineHTML += '<div class="timeline-line"></div>';
+            }
+            
+            steps.forEach((step, index) => {
+                const isActive = order.status === step.key;
+                const isCompleted = statusOrder.indexOf(order.status) > index;
+                const dotClass = isCompleted ? 'completed' : (isActive ? 'active' : '');
+                const contentClass = isActive ? 'active' : '';
+                
+                timelineHTML += `
+                    <div class="timeline-step">
+                        <div class="timeline-dot ${dotClass}"></div>
+                        <div class="timeline-content ${contentClass}">
+                            <h4>${step.label}</h4>
+                            <p>${step.description}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            timelineHTML += '</div>';
+            return timelineHTML;
+        }
+
+        function createProductsList(products) {
+            let html = '';
+            products.forEach(product => {
+                html += `
+                    <div class="product-item">
+                        <div>
+                            <span class="product-item-name">${product.product_name}</span>
+                            <span class="product-item-quantity"> x${product.quantity}</span>
+                        </div>
+                        <span class="product-item-price">$${product.subtotal.toLocaleString()}</span>
+                    </div>
+                `;
+            });
+            return html;
+        }
+
+        function createDeliveryInfo(order) {
+            if (!order.delivery_person) return '';
+            return `
+                <div class="delivery-person-info">
+                    <h5>🚚 Información del Repartidor</h5>
+                    <p><strong>Nombre:</strong> ${order.delivery_person}</p>
+                    ${order.courier_phone ? `<p><strong>Teléfono:</strong> <a href="tel:${order.courier_phone}" style="color: #D4AF37; text-decoration: none;">${order.courier_phone}</a></p>` : ''}
+                    <p style="margin-top: 0.5rem; color: #D4AF37; font-weight: 600;">Tu pedido está en camino 🚀</p>
+                </div>
+            `;
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'Fecha no disponible';
+            const date = new Date(dateString);
+            return date.toLocaleString('es-CO', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Cargar pedidos si hay un teléfono en la URL
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const phone = urlParams.get('phone');
+            if (phone) {
+                document.getElementById('phone-input').value = phone;
+                searchOrders({ preventDefault: () => {} });
+            }
+        });
+
+        // Función para enviar notificación SMS (simulada)
+        function sendSMSNotification(orderId, phone, order) {
+            const smsMessage = `🎉 MVP Delivery\n\nTu pedido #${orderId} ha sido confirmado!\n\nNegocio: ${order.business_name}\nTotal: $${order.total.toLocaleString()}\nTiempo estimado: ${order.estimated_time} min\n\nRastrea tu pedido: ${window.location.origin}/tracking?phone=${encodeURIComponent(phone)}\n\nGracias por tu compra! 🚀`;
+            
+            console.log('📱 SMS simulado enviado a', phone);
+            console.log('Mensaje:', smsMessage);
+            
+            // Mostrar notificación visual
+            setTimeout(() => {
+                if (typeof showNotification !== 'undefined') {
+                    showNotification('📱 Notificación SMS enviada a tu teléfono');
+                }
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

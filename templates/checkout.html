@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - MVP Delivery</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/alerts.js"></script>
+    <style>
+        body {
+            background: var(--dark-bg);
+            color: var(--text-dark);
+        }
+    </style>
+    <style>
+        .checkout-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        @media (max-width: 968px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .checkout-card {
+            background: var(--dark-card);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.1);
+            margin-bottom: 1.5rem;
+        }
+        .checkout-card h3 {
+            margin: 0 0 1.5rem 0;
+            color: #D4AF37;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #D4AF37;
+            padding-bottom: 1rem;
+            font-weight: 700;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #D4AF37;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--darker-card);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+            color: var(--text-dark);
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        .form-group input::placeholder {
+            color: #888888;
+        }
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .payment-method-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            background: white;
+        }
+        .payment-method-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 217, 165, 0.2);
+        }
+        .payment-method-card.selected {
+            border-color: var(--primary-color);
+            background: rgba(0, 217, 165, 0.05);
+        }
+        .payment-method-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .payment-method-card .name {
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.3rem;
+        }
+        .payment-method-card .desc {
+            font-size: 0.85rem;
+            color: #b8b8b8;
+        }
+        .card-details {
+            display: none;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--border-color);
+        }
+        .card-details.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .card-input-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+        }
+        .order-summary {
+            position: sticky;
+            top: 100px;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border-color);
+            color: #b8b8b8;
+        }
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 0;
+            margin-top: 1rem;
+            border-top: 2px solid var(--border-color);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .summary-total .amount {
+            color: #D4AF37;
+        }
+        .checkout-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gold-gradient);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+        .checkout-btn:active {
+            transform: translateY(0);
+        }
+        .checkout-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .order-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+        .order-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        .order-item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+        }
+        .order-item-info {
+            flex: 1;
+        }
+        .order-item-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+            color: #ffffff;
+        }
+        .order-item-details {
+            color: #b8b8b8;
+            font-size: 0.85rem;
+        }
+        .order-item-price {
+            color: #D4AF37;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #b8b8b8;
+        }
+        .empty-cart .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+            background: var(--dark-card);
+            border: 2px solid #D4AF37;
+            color: var(--text-dark);
+            border-radius: 16px;
+            margin-top: 2rem;
+        }
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: #b8b8b8;
+        }
+        .loading.show {
+            display: block;
+        }
+        .spinner {
+            border: 4px solid rgba(212, 175, 55, 0.3);
+            border-top: 4px solid #D4AF37;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🚚 MVP Delivery Local</h1>
+            <div class="nav-links">
+                <a href="/">Inicio</a>
+                <a href="/delivery">Delivery</a>
+                <a href="/jumbo">Productos Jumbo</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="checkout-container">
+        <div class="hero">
+            <h2>Finalizar Compra</h2>
+            <p>Completa tu información y método de pago</p>
+        </div>
+
+        <div id="checkout-content">
+            <div class="checkout-grid">
+                <!-- Formulario de Checkout -->
+                <div>
+                    <div class="checkout-card">
+                        <h3>📋 Información de Entrega</h3>
+                        <div class="form-group">
+                            <label>Nombre Completo *</label>
+                            <input type="text" id="customer-name" placeholder="Ej: Juan Pérez" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono *</label>
+                            <input type="tel" id="customer-phone" placeholder="Ej: +57 300 1234567" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Dirección de Entrega *</label>
+                            <input type="text" id="customer-address" placeholder="Ej: Calle 50 #30-20, Medellín" required>
+                        </div>
+                    </div>
+
+                    <div class="checkout-card">
+                        <h3>💳 Método de Pago</h3>
+                        <div class="payment-methods">
+                            <div class="payment-method-card" onclick="selectPaymentMethod('efectivo')">
+                                <div class="icon">💵</div>
+                                <div class="name">Efectivo</div>
+                                <div class="desc">Paga al recibir</div>
+                            </div>
+                            <div class="payment-method-card" onclick="selectPaymentMethod('tarjeta')">
+                                <div class="icon">💳</div>
+                                <div class="name">Tarjeta</div>
+                                <div class="desc">Pago inmediato</div>
+                            </div>
+                        </div>
+
+                        <div class="card-details" id="card-details">
+                            <div class="form-group">
+                                <label>Número de Tarjeta *</label>
+                                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            <div class="card-input-group">
+                                <div class="form-group">
+                                    <label>Nombre del Titular *</label>
+                                    <input type="text" id="card-holder" placeholder="JUAN PEREZ">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV *</label>
+                                    <input type="text" id="card-cvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen del Pedido -->
+                <div class="order-summary">
+                    <div class="checkout-card">
+                        <h3>🛒 Resumen del Pedido</h3>
+                        <div class="order-items" id="order-items">
+                            <div class="empty-cart">
+                                <div class="icon">🛒</div>
+                                <p>No hay productos en el carrito</p>
+                            </div>
+                        </div>
+                        <div class="summary-item">
+                            <span>Subtotal</span>
+                            <span>$<span id="subtotal">0</span></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Envío</span>
+                            <span>$<span id="shipping">0</span></span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span class="amount">$<span id="total">0</span></span>
+                        </div>
+                        <button class="checkout-btn" id="checkout-btn" onclick="processCheckout()">
+                            Completar Pedido
+                        </button>
+                        <div class="loading" id="loading">
+                            <div class="spinner"></div>
+                            <p>Procesando pago...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mensaje de Éxito -->
+        <div class="success-message" id="success-message">
+            <div class="success-icon">✅</div>
+            <h2>¡Pedido Completado!</h2>
+            <p id="success-text"></p>
+            <div style="margin-top: 2rem;">
+                <a href="/jumbo" style="color: #D4AF37; text-decoration: underline; margin-right: 1rem; font-weight: 600;">Seguir Comprando</a>
+                <a href="/tracking" id="tracking-link" style="color: #D4AF37; text-decoration: underline; font-weight: 600;">Ver Seguimiento</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedPaymentMethod = 'efectivo';
+        let cartItems = [];
+        let orderId = null;
+
+        // Cargar carrito del localStorage o sessionStorage
+        function loadCart() {
+            // Intentar cargar desde sessionStorage (del checkout de Jumbo)
+            const checkoutProducts = sessionStorage.getItem('checkout_products');
+            const jumboCart = localStorage.getItem('jumbo_cart');
+            
+            if (checkoutProducts) {
+                // Si hay productos del checkout de Jumbo, cargarlos
+                const productIds = JSON.parse(checkoutProducts);
+                loadProductsFromIds(productIds);
+            } else if (jumboCart) {
+                // Si no, usar el carrito de Jumbo
+                cartItems = JSON.parse(jumboCart);
+                updateOrderSummary();
+            } else {
+                // Si no hay carrito, redirigir a Jumbo
+                showAlert(
+                    'Tu carrito está vacío. Redirigiendo a productos...',
+                    'warning',
+                    'Carrito Vacío',
+                    () => {
+                        window.location.href = '/jumbo';
+                    }
+                );
+            }
+        }
+
+        // Cargar productos desde IDs
+        async function loadProductsFromIds(productIds) {
+            try {
+                const response = await fetch('/api/delivery/products/jumbo');
+                const data = await response.json();
+                const allProducts = data.products || [];
+                
+                cartItems = productIds.map(item => {
+                    const product = allProducts.find(p => p.id === item.product_id);
+                    if (product) {
+                        return {
+                            id: product.id,
+                            name: product.name,
+                            price: product.price,
+                            image: product.image || '',
+                            quantity: item.quantity
+                        };
+                    }
+                    return null;
+                }).filter(item => item !== null);
+                
+                updateOrderSummary();
+            } catch (error) {
+                console.error('Error cargando productos:', error);
+            }
+        }
+
+        // Seleccionar método de pago
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            
+            // Actualizar UI
+            document.querySelectorAll('.payment-method-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.target.closest('.payment-method-card').classList.add('selected');
+            
+            // Mostrar/ocultar detalles de tarjeta
+            const cardDetails = document.getElementById('card-details');
+            if (method === 'tarjeta') {
+                cardDetails.classList.add('show');
+            } else {
+                cardDetails.classList.remove('show');
+            }
+        }
+
+        // Actualizar resumen del pedido
+        function updateOrderSummary() {
+            const orderItems = document.getElementById('order-items');
+            const subtotalEl = document.getElementById('subtotal');
+            const shippingEl = document.getElementById('shipping');
+            const totalEl = document.getElementById('total');
+            
+            if (cartItems.length === 0) {
+                orderItems.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="icon">🛒</div>
+                        <p>No hay productos en el carrito</p>
+                    </div>
+                `;
+                subtotalEl.textContent = '0';
+                shippingEl.textContent = '0';
+                totalEl.textContent = '0';
+                return;
+            }
+            
+            // Calcular subtotal
+            const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 50000 ? 0 : 5000; // Envío gratis sobre $50,000
+            const total = subtotal + shipping;
+            
+            // Renderizar items
+            orderItems.innerHTML = cartItems.map(item => `
+                <div class="order-item">
+                    <img src="${item.image || 'https://via.placeholder.com/60x60?text=Producto'}" 
+                         alt="${item.name}" 
+                         class="order-item-image"
+                         onerror="this.src='https://via.placeholder.com/60x60?text=Producto'">
+                    <div class="order-item-info">
+                        <div class="order-item-name">${item.name}</div>
+                        <div class="order-item-details">Cantidad: ${item.quantity} x $${item.price.toLocaleString()}</div>
+                    </div>
+                    <div class="order-item-price">$${(item.price * item.quantity).toLocaleString()}</div>
+                </div>
+            `).join('');
+            
+            subtotalEl.textContent = subtotal.toLocaleString();
+            shippingEl.textContent = shipping.toLocaleString();
+            totalEl.textContent = total.toLocaleString();
+        }
+
+        // Procesar checkout
+        async function processCheckout() {
+            // Validar formulario
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const address = document.getElementById('customer-address').value.trim();
+            
+            if (!name || !phone || !address) {
+                showAlert(
+                    'Por favor completa todos los campos requeridos',
+                    'warning',
+                    'Campos Incompletos'
+                );
+                return;
+            }
+            
+            if (cartItems.length === 0) {
+                showAlert(
+                    'Tu carrito está vacío',
+                    'warning',
+                    'Carrito Vacío'
+                );
+                return;
+            }
+            
+            // Validar tarjeta si es necesario
+            if (selectedPaymentMethod === 'tarjeta') {
+                const cardNumber = document.getElementById('card-number').value.replace(/\s/g, '');
+                const cardHolder = document.getElementById('card-holder').value.trim();
+                const cvv = document.getElementById('card-cvv').value.trim();
+                
+                if (!cardNumber || cardNumber.length < 13 || cardNumber.length > 19) {
+                    alert('Número de tarjeta inválido');
+                    return;
+                }
+                if (!cardHolder || cardHolder.length < 3) {
+                    alert('Nombre del titular requerido');
+                    return;
+                }
+                if (!cvv || cvv.length !== 3) {
+                    alert('CVV inválido');
+                    return;
+                }
+            }
+            
+            // Usar coordenadas por defecto de Medellín
+            const lat = 6.2088;
+            const lng = -75.5704;
+            
+            // Mostrar loading
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('checkout-btn').disabled = true;
+            
+            try {
+                // Crear pedido (usando business_id = 1 como default para productos de Jumbo)
+                const orderData = {
+                    customer_name: name,
+                    customer_phone: phone,
+                    customer_address: address,
+                    customer_lat: lat,
+                    customer_lng: lng,
+                    business_id: 1, // Negocio por defecto para productos de Jumbo
+                    products: cartItems.map(item => ({
+                        product_id: item.id,
+                        quantity: item.quantity
+                    })),
+                    payment_method: selectedPaymentMethod
+                };
+                
+                const orderResponse = await fetch('/api/delivery/orders', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(orderData)
+                });
+                
+                if (!orderResponse.ok) {
+                    throw new Error('Error al crear el pedido');
+                }
+                
+                const orderResult = await orderResponse.json();
+                orderId = orderResult.order.id;
+                
+                // Procesar pago si es tarjeta
+                if (selectedPaymentMethod === 'tarjeta') {
+                    const paymentData = {
+                        order_id: orderId,
+                        payment_method: 'tarjeta',
+                        card_number: document.getElementById('card-number').value,
+                        card_holder: document.getElementById('card-holder').value,
+                        cvv: document.getElementById('card-cvv').value
+                    };
+                    
+                    const paymentResponse = await fetch('/api/payments/process', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify(paymentData)
+                    });
+                    
+                    if (!paymentResponse.ok) {
+                        throw new Error('Error al procesar el pago');
+                    }
+                }
+                
+                // Limpiar carrito
+                localStorage.removeItem('jumbo_cart');
+                sessionStorage.removeItem('checkout_products');
+                
+                // Preparar datos para WhatsApp
+                const whatsappData = {
+                    orderId: orderId,
+                    customerName: name,
+                    customerPhone: phone,
+                    customerAddress: address,
+                    products: cartItems.map(item => ({
+                        name: item.name,
+                        quantity: item.quantity,
+                        price: item.price
+                    })),
+                    total: total,
+                    paymentMethod: selectedPaymentMethod
+                };
+                
+                // Mostrar mensaje de éxito con alerta bonita
+                showAlert(
+                    `Tu pedido #${orderId} ha sido ${selectedPaymentMethod === 'tarjeta' ? 'procesado exitosamente' : 'creado'}. ${selectedPaymentMethod === 'efectivo' ? 'El pago se realizará al momento de la entrega.' : 'Recibirás una confirmación por mensaje.'}\n\nPuedes hacer seguimiento de tu pedido en la página de seguimiento.`,
+                    'success',
+                    '¡Pedido Completado!',
+                    () => {
+                        // Enviar a WhatsApp después de cerrar la alerta
+                        sendWhatsAppMessage(whatsappData);
+                        
+                        // Enviar notificación SMS simulada
+                        if (typeof sendSMSNotification === 'undefined') {
+                            // Definir función si no existe
+                            window.sendSMSNotification = function(orderId, phone, order) {
+                                const smsMessage = `🎉 MVP Delivery\n\nTu pedido #${orderId} ha sido confirmado!\n\nNegocio: ${order.business_name}\nTotal: $${order.total.toLocaleString()}\nTiempo estimado: ${order.estimated_time} min\n\nRastrea tu pedido: ${window.location.origin}/tracking?phone=${encodeURIComponent(phone)}\n\nGracias por tu compra! 🚀`;
+                                console.log('📱 SMS simulado enviado a', phone);
+                                setTimeout(() => {
+                                    if (typeof showNotification !== 'undefined') {
+                                        showNotification('📱 Notificación SMS enviada a tu teléfono');
+                                    }
+                                }, 2000);
+                            };
+                        }
+                        sendSMSNotification(orderId, phone, orderResult.order);
+                        
+                        // Mostrar mensaje de éxito en la página
+                        document.getElementById('checkout-content').style.display = 'none';
+                        document.getElementById('success-message').classList.add('show');
+                        document.getElementById('success-text').innerHTML = 
+                            selectedPaymentMethod === 'tarjeta' 
+                                ? `Tu pedido #${orderId} ha sido procesado exitosamente. Recibirás una confirmación por mensaje.<br><br><a href="/tracking?phone=${encodeURIComponent(phone)}" style="color: #D4AF37; text-decoration: underline; font-weight: 600;">Ver Seguimiento del Pedido →</a>`
+                                : `Tu pedido #${orderId} ha sido creado. El pago se realizará al momento de la entrega.<br><br><a href="/tracking?phone=${encodeURIComponent(phone)}" style="color: #D4AF37; text-decoration: underline; font-weight: 600;">Ver Seguimiento del Pedido →</a>`;
+                    }
+                );
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert(
+                    'Error al procesar el pedido. Por favor intenta nuevamente.',
+                    'error',
+                    'Error al Procesar'
+                );
+            } finally {
+                document.getElementById('loading').classList.remove('show');
+                document.getElementById('checkout-btn').disabled = false;
+            }
+        }
+
+        // Formatear número de tarjeta
+        document.getElementById('card-number')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formatted = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formatted;
+        });
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCart();
+            // Seleccionar efectivo por defecto
+            document.querySelector('.payment-method-card').classList.add('selected');
+        });
+    </script>
+</body>
+</html>

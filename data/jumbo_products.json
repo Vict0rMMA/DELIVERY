@@ -1,0 +1,732 @@
+[
+  {
+    "id": 1,
+    "name": "Nevera Samsung RT38K5932S8 380L",
+    "price": 1899000,
+    "description": "Producto de Refrigeración - Nevera Samsung RT38K5932S8 380L",
+    "category": "Refrigeración",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 2,
+    "name": "Nevera LG GS-X6910PZ 690L",
+    "price": 3299000,
+    "description": "Producto de Refrigeración - Nevera LG GS-X6910PZ 690L",
+    "category": "Refrigeración",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 3,
+    "name": "Nevera Mabe RME1437XMG 420L",
+    "price": 2199000,
+    "description": "Producto de Refrigeración - Nevera Mabe RME1437XMG 420L",
+    "category": "Refrigeración",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1632408760260-0c8b8a0b0b0b?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 4,
+    "name": "Nevecon Samsung RT21K5032S8 210L",
+    "price": 1299000,
+    "description": "Producto de Refrigeración - Nevecon Samsung RT21K5032S8 210L",
+    "category": "Refrigeración",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1632408760260-0c8b8a0b0b0b?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 5,
+    "name": "Congelador Mabe CME1437XMG 140L",
+    "price": 1199000,
+    "description": "Producto de Refrigeración - Congelador Mabe CME1437XMG 140L",
+    "category": "Refrigeración",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 6,
+    "name": "Nevera Haceb RMA313FXCU 313L",
+    "price": 1799000,
+    "description": "Producto de Refrigeración - Nevera Haceb RMA313FXCU 313L",
+    "category": "Refrigeración",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1571175443880-49e1d25bb910?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 7,
+    "name": "Nevecon Challenger NVC-210 210L",
+    "price": 999000,
+    "description": "Producto de Refrigeración - Nevecon Challenger NVC-210 210L",
+    "category": "Refrigeración",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1624302137670-91c0b0e5c0a0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 8,
+    "name": "Nevera Whirlpool WRM45A2 445L",
+    "price": 2399000,
+    "description": "Producto de Refrigeración - Nevera Whirlpool WRM45A2 445L",
+    "category": "Refrigeración",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1632408760260-0c8b8a0b0b0b?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 9,
+    "name": "Lavadora Samsung WW90T534DAN 9kg",
+    "price": 2499000,
+    "description": "Producto de Lavadoras - Lavadora Samsung WW90T534DAN 9kg",
+    "category": "Lavadoras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1624302137670-91c0b0e5c0a0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 10,
+    "name": "Lavadora LG WM3900HWA 20kg",
+    "price": 3899000,
+    "description": "Producto de Lavadoras - Lavadora LG WM3900HWA 20kg",
+    "category": "Lavadoras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 11,
+    "name": "Lavadora Mabe LMA75114PBAB 15kg",
+    "price": 1999000,
+    "description": "Producto de Lavadoras - Lavadora Mabe LMA75114PBAB 15kg",
+    "category": "Lavadoras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 12,
+    "name": "Lavadora Haceb LMA75114PBAB 12kg",
+    "price": 1499000,
+    "description": "Producto de Lavadoras - Lavadora Haceb LMA75114PBAB 12kg",
+    "category": "Lavadoras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 13,
+    "name": "Lavadora Whirlpool WTW5000DW 15kg",
+    "price": 2199000,
+    "description": "Producto de Lavadoras - Lavadora Whirlpool WTW5000DW 15kg",
+    "category": "Lavadoras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 14,
+    "name": "Lavadora-Secadora LG WM3900HWA 20kg",
+    "price": 4499000,
+    "description": "Producto de Lavadoras - Lavadora-Secadora LG WM3900HWA 20kg",
+    "category": "Lavadoras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600429117876-1c8e5c5c5c5c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 15,
+    "name": "Smart TV Samsung 55\" 4K UHD",
+    "price": 2499000,
+    "description": "Producto de Televisores - Smart TV Samsung 55\" 4K UHD",
+    "category": "Televisores",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 16,
+    "name": "Smart TV LG 50\" 4K UHD",
+    "price": 1999000,
+    "description": "Producto de Televisores - Smart TV LG 50\" 4K UHD",
+    "category": "Televisores",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1624302137670-91c0b0e5c0a0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 17,
+    "name": "Smart TV Samsung 43\" Full HD",
+    "price": 1299000,
+    "description": "Producto de Televisores - Smart TV Samsung 43\" Full HD",
+    "category": "Televisores",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1593784991095-a205069470b6?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 18,
+    "name": "Smart TV TCL 32\" HD",
+    "price": 799000,
+    "description": "Producto de Televisores - Smart TV TCL 32\" HD",
+    "category": "Televisores",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1593784991095-a205069470b6?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 19,
+    "name": "Smart TV Samsung 65\" 4K UHD",
+    "price": 3999000,
+    "description": "Producto de Televisores - Smart TV Samsung 65\" 4K UHD",
+    "category": "Televisores",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 20,
+    "name": "Smart TV LG 55\" OLED",
+    "price": 4999000,
+    "description": "Producto de Televisores - Smart TV LG 55\" OLED",
+    "category": "Televisores",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1624302137670-91c0b0e5c0a0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 21,
+    "name": "Smart TV TCL 50\" 4K UHD",
+    "price": 1499000,
+    "description": "Producto de Televisores - Smart TV TCL 50\" 4K UHD",
+    "category": "Televisores",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1593784991095-a205069470b6?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 22,
+    "name": "Samsung Galaxy A54 128GB",
+    "price": 1299000,
+    "description": "Producto de Celulares - Samsung Galaxy A54 128GB",
+    "category": "Celulares",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 23,
+    "name": "Xiaomi Redmi Note 13 128GB",
+    "price": 899000,
+    "description": "Producto de Celulares - Xiaomi Redmi Note 13 128GB",
+    "category": "Celulares",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 24,
+    "name": "Motorola Edge 40 256GB",
+    "price": 1499000,
+    "description": "Producto de Celulares - Motorola Edge 40 256GB",
+    "category": "Celulares",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 25,
+    "name": "Samsung Galaxy S23 256GB",
+    "price": 2999000,
+    "description": "Producto de Celulares - Samsung Galaxy S23 256GB",
+    "category": "Celulares",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 26,
+    "name": "iPhone 15 128GB",
+    "price": 3999000,
+    "description": "Producto de Celulares - iPhone 15 128GB",
+    "category": "Celulares",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 27,
+    "name": "Xiaomi Redmi Note 14 8GB RAM",
+    "price": 799000,
+    "description": "Producto de Celulares - Xiaomi Redmi Note 14 8GB RAM",
+    "category": "Celulares",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 28,
+    "name": "Arroz Diana 1kg",
+    "price": 3500,
+    "description": "Producto de Despensa - Arroz Diana 1kg",
+    "category": "Despensa",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 29,
+    "name": "Aceite Girasoli 1L",
+    "price": 8500,
+    "description": "Producto de Despensa - Aceite Girasoli 1L",
+    "category": "Despensa",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1559056199-641a0ac8b55c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 30,
+    "name": "Azúcar Manuelita 1kg",
+    "price": 2800,
+    "description": "Producto de Despensa - Azúcar Manuelita 1kg",
+    "category": "Despensa",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 31,
+    "name": "Pasta Doria Espagueti 500g",
+    "price": 3200,
+    "description": "Producto de Despensa - Pasta Doria Espagueti 500g",
+    "category": "Despensa",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1559056199-641a0ac8b55c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 32,
+    "name": "Café Juan Valdez 500g",
+    "price": 18900,
+    "description": "Producto de Despensa - Café Juan Valdez 500g",
+    "category": "Despensa",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 33,
+    "name": "Arroz Roa 1kg",
+    "price": 3800,
+    "description": "Producto de Despensa - Arroz Roa 1kg",
+    "category": "Despensa",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 34,
+    "name": "Aceite de Oliva Carbonell 500ml",
+    "price": 18900,
+    "description": "Producto de Despensa - Aceite de Oliva Carbonell 500ml",
+    "category": "Despensa",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 35,
+    "name": "Harina de Trigo Doria 1kg",
+    "price": 3200,
+    "description": "Producto de Despensa - Harina de Trigo Doria 1kg",
+    "category": "Despensa",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 36,
+    "name": "Sal Refisal 1kg",
+    "price": 1500,
+    "description": "Producto de Despensa - Sal Refisal 1kg",
+    "category": "Despensa",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 37,
+    "name": "Café Sello Rojo 500g",
+    "price": 12900,
+    "description": "Producto de Despensa - Café Sello Rojo 500g",
+    "category": "Despensa",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 38,
+    "name": "Leche Alpina Entera 1L",
+    "price": 4500,
+    "description": "Producto de Lácteos - Leche Alpina Entera 1L",
+    "category": "Lácteos",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 39,
+    "name": "Huevos AA x12",
+    "price": 8000,
+    "description": "Producto de Lácteos - Huevos AA x12",
+    "category": "Lácteos",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 40,
+    "name": "Queso Alpina Campesino 250g",
+    "price": 5500,
+    "description": "Producto de Lácteos - Queso Alpina Campesino 250g",
+    "category": "Lácteos",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1563636619-914057cff423?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 41,
+    "name": "Yogurt Alpina Natural 1L",
+    "price": 6800,
+    "description": "Producto de Lácteos - Yogurt Alpina Natural 1L",
+    "category": "Lácteos",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 42,
+    "name": "Leche Colanta Entera 1L",
+    "price": 4200,
+    "description": "Producto de Lácteos - Leche Colanta Entera 1L",
+    "category": "Lácteos",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1585338927000-1c787b17eb5e?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 43,
+    "name": "Mantequilla Colanta 250g",
+    "price": 5500,
+    "description": "Producto de Lácteos - Mantequilla Colanta 250g",
+    "category": "Lácteos",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 44,
+    "name": "Kumis Alpina 1L",
+    "price": 5500,
+    "description": "Producto de Lácteos - Kumis Alpina 1L",
+    "category": "Lácteos",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 45,
+    "name": "Queso Mozzarella Alpina 250g",
+    "price": 6500,
+    "description": "Producto de Lácteos - Queso Mozzarella Alpina 250g",
+    "category": "Lácteos",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 46,
+    "name": "Banano x1kg",
+    "price": 3500,
+    "description": "Producto de Frutas y Verduras - Banano x1kg",
+    "category": "Frutas y Verduras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1618512496249-a07fe83aa8cb?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 47,
+    "name": "Tomate x1kg",
+    "price": 4500,
+    "description": "Producto de Frutas y Verduras - Tomate x1kg",
+    "category": "Frutas y Verduras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 48,
+    "name": "Cebolla x1kg",
+    "price": 2800,
+    "description": "Producto de Frutas y Verduras - Cebolla x1kg",
+    "category": "Frutas y Verduras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1546470427-e26207bf1789?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 49,
+    "name": "Papa Pastusa x1kg",
+    "price": 3200,
+    "description": "Producto de Frutas y Verduras - Papa Pastusa x1kg",
+    "category": "Frutas y Verduras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1518977822534-7049a61ee0c2?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 50,
+    "name": "Zanahoria x1kg",
+    "price": 2500,
+    "description": "Producto de Frutas y Verduras - Zanahoria x1kg",
+    "category": "Frutas y Verduras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 51,
+    "name": "Limón x1kg",
+    "price": 3000,
+    "description": "Producto de Frutas y Verduras - Limón x1kg",
+    "category": "Frutas y Verduras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1618512496249-a07fe83aa8cb?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 52,
+    "name": "Naranja x1kg",
+    "price": 2800,
+    "description": "Producto de Frutas y Verduras - Naranja x1kg",
+    "category": "Frutas y Verduras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 53,
+    "name": "Aguacate x1kg",
+    "price": 8500,
+    "description": "Producto de Frutas y Verduras - Aguacate x1kg",
+    "category": "Frutas y Verduras",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 54,
+    "name": "Pechuga de Pollo x1kg",
+    "price": 12900,
+    "description": "Producto de Carnes - Pechuga de Pollo x1kg",
+    "category": "Carnes",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600429117876-1c8e5c5c5c5c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 55,
+    "name": "Carne Molida x500g",
+    "price": 15900,
+    "description": "Producto de Carnes - Carne Molida x500g",
+    "category": "Carnes",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1624302137670-91c0b0e5c0a0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 56,
+    "name": "Cerdo x1kg",
+    "price": 14900,
+    "description": "Producto de Carnes - Cerdo x1kg",
+    "category": "Carnes",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1603048297172-c92544746604?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 57,
+    "name": "Pollo Entero x1kg",
+    "price": 11900,
+    "description": "Producto de Carnes - Pollo Entero x1kg",
+    "category": "Carnes",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1603048297172-c92544746604?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 58,
+    "name": "Carne de Res x500g",
+    "price": 18900,
+    "description": "Producto de Carnes - Carne de Res x500g",
+    "category": "Carnes",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 59,
+    "name": "Chorizo x500g",
+    "price": 12900,
+    "description": "Producto de Carnes - Chorizo x500g",
+    "category": "Carnes",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1624302137670-91c0b0e5c0a0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 60,
+    "name": "Detergente Ariel 1kg",
+    "price": 12900,
+    "description": "Producto de Aseo - Detergente Ariel 1kg",
+    "category": "Aseo",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 61,
+    "name": "Jabón en Polvo Fab 1kg",
+    "price": 8900,
+    "description": "Producto de Aseo - Jabón en Polvo Fab 1kg",
+    "category": "Aseo",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 62,
+    "name": "Limpiavidrios Mr. Músculo 750ml",
+    "price": 6500,
+    "description": "Producto de Aseo - Limpiavidrios Mr. Músculo 750ml",
+    "category": "Aseo",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 63,
+    "name": "Detergente Líquido Ariel 1.5L",
+    "price": 15900,
+    "description": "Producto de Aseo - Detergente Líquido Ariel 1.5L",
+    "category": "Aseo",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 64,
+    "name": "Suavizante Suavitel 1L",
+    "price": 8900,
+    "description": "Producto de Aseo - Suavizante Suavitel 1L",
+    "category": "Aseo",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1624302137670-91c0b0e5c0a0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 65,
+    "name": "Cloro Clorox 1L",
+    "price": 5500,
+    "description": "Producto de Aseo - Cloro Clorox 1L",
+    "category": "Aseo",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1624302137670-91c0b0e5c0a0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 66,
+    "name": "Desinfectante Lysol 750ml",
+    "price": 12900,
+    "description": "Producto de Aseo - Desinfectante Lysol 750ml",
+    "category": "Aseo",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 67,
+    "name": "Shampoo Pantene 400ml",
+    "price": 12900,
+    "description": "Producto de Cuidado Personal - Shampoo Pantene 400ml",
+    "category": "Cuidado Personal",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 68,
+    "name": "Jabón Protex x3 unidades",
+    "price": 4500,
+    "description": "Producto de Cuidado Personal - Jabón Protex x3 unidades",
+    "category": "Cuidado Personal",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1624302137670-91c0b0e5c0a0?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 69,
+    "name": "Papel Higiénico Familia x4",
+    "price": 8900,
+    "description": "Producto de Cuidado Personal - Papel Higiénico Familia x4",
+    "category": "Cuidado Personal",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 70,
+    "name": "Shampoo Head & Shoulders 400ml",
+    "price": 12900,
+    "description": "Producto de Cuidado Personal - Shampoo Head & Shoulders 400ml",
+    "category": "Cuidado Personal",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 71,
+    "name": "Crema Dental Colgate 150g",
+    "price": 5500,
+    "description": "Producto de Cuidado Personal - Crema Dental Colgate 150g",
+    "category": "Cuidado Personal",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 72,
+    "name": "Desodorante Rexona 150ml",
+    "price": 8900,
+    "description": "Producto de Cuidado Personal - Desodorante Rexona 150ml",
+    "category": "Cuidado Personal",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 73,
+    "name": "Toallas Higiénicas Always x10",
+    "price": 12900,
+    "description": "Producto de Cuidado Personal - Toallas Higiénicas Always x10",
+    "category": "Cuidado Personal",
+    "source": "Jumbo Colombia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&h=400&fit=crop"
+  }
+]

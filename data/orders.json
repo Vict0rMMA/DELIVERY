@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "customer_name": "VICTOR MANUEL MONSALVE AGUILAR",
+    "customer_phone": "+573022641006",
+    "customer_address": "Calle 39B #109-46",
+    "customer_lat": 6.2088,
+    "customer_lng": -75.5704,
+    "business_id": 1,
+    "business_name": "Supermercado El Ahorro",
+    "business_lat": 6.254089,
+    "business_lng": -75.604243,
+    "products": [
+      {
+        "product_id": 1,
+        "product_name": "Pan Tajado",
+        "quantity": 1,
+        "unit_price": 2500,
+        "subtotal": 2500
+      }
+    ],
+    "total": 2500,
+    "distance_km": 6.27,
+    "estimated_time": 29,
+    "payment_method": "tarjeta",
+    "payment_status": "pendiente",
+    "status": "pendiente",
+    "delivery_person": null,
+    "created_at": "2026-02-06T00:27:22.774898"
+  },
+  {
+    "id": 2,
+    "customer_name": "VICTOR MANUEL MONSALVE AGUILAR",
+    "customer_phone": "+573022641006",
+    "customer_address": "Calle 39B #109-46",
+    "customer_lat": 6.2088,
+    "customer_lng": -75.5704,
+    "business_id": 19,
+    "business_name": "Pizza Hut Express",
+    "business_lat": 6.271505,
+    "business_lng": -75.609378,
+    "products": [
+      {
+        "product_id": 72,
+        "product_name": "Pizza Cuatro Quesos",
+        "quantity": 1,
+        "unit_price": 25000,
+        "subtotal": 25000
+      }
+    ],
+    "total": 25000,
+    "distance_km": 8.2,
+    "estimated_time": 49,
+    "payment_method": "tarjeta",
+    "payment_status": "pendiente",
+    "status": "pendiente",
+    "delivery_person": null,
+    "created_at": "2026-02-06T00:29:28.864940"
+  }
+]

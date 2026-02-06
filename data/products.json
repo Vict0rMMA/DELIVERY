@@ -1,0 +1,932 @@
+[
+  {
+    "id": 1,
+    "business_id": 1,
+    "name": "Pan Tajado",
+    "price": 2500,
+    "description": "Pan de molde",
+    "category": "Supermercado",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 2,
+    "business_id": 1,
+    "name": "Queso 250g",
+    "price": 5500,
+    "description": "Queso campesino",
+    "category": "Supermercado",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 3,
+    "business_id": 1,
+    "name": "Yogurt",
+    "price": 2800,
+    "description": "Yogurt natural",
+    "category": "Supermercado",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 4,
+    "business_id": 1,
+    "name": "Leche 1L",
+    "price": 4500,
+    "description": "Leche entera",
+    "category": "Supermercado",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1563636619-914057cff423?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 5,
+    "business_id": 2,
+    "name": "Hamburguesa",
+    "price": 15000,
+    "description": "Hamburguesa artesanal",
+    "category": "Restaurante",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 6,
+    "business_id": 2,
+    "name": "Pizza Personal",
+    "price": 12000,
+    "description": "Pizza mediana",
+    "category": "Restaurante",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 7,
+    "business_id": 2,
+    "name": "Bandeja Paisa",
+    "price": 25000,
+    "description": "Plato típico antioqueño",
+    "category": "Restaurante",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 8,
+    "business_id": 2,
+    "name": "Salchipapa",
+    "price": 8000,
+    "description": "Salchipapa especial",
+    "category": "Restaurante",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 9,
+    "business_id": 2,
+    "name": "Sancocho",
+    "price": 18000,
+    "description": "Sopa tradicional",
+    "category": "Restaurante",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 10,
+    "business_id": 3,
+    "name": "Ibuprofeno",
+    "price": 6000,
+    "description": "Antiinflamatorio",
+    "category": "Farmacia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 11,
+    "business_id": 3,
+    "name": "Jabón Antibacterial",
+    "price": 2500,
+    "description": "Jabón líquido",
+    "category": "Farmacia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 12,
+    "business_id": 3,
+    "name": "Alcohol",
+    "price": 3500,
+    "description": "Alcohol antiséptico 500ml",
+    "category": "Farmacia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 13,
+    "business_id": 4,
+    "name": "Rosca",
+    "price": 800,
+    "description": "Rosca dulce",
+    "category": "Panadería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 14,
+    "business_id": 4,
+    "name": "Almojábana",
+    "price": 600,
+    "description": "Almojábana fresca",
+    "category": "Panadería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 15,
+    "business_id": 4,
+    "name": "Pandebono",
+    "price": 500,
+    "description": "Pandebono artesanal",
+    "category": "Panadería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 16,
+    "business_id": 4,
+    "name": "Pan de Bono",
+    "price": 500,
+    "description": "Pan de bono tradicional",
+    "category": "Panadería",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 17,
+    "business_id": 4,
+    "name": "Pan Integral",
+    "price": 3000,
+    "description": "Pan integral 500g",
+    "category": "Panadería",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 18,
+    "business_id": 5,
+    "name": "Cappuccino",
+    "price": 4500,
+    "description": "Cappuccino italiano",
+    "category": "Cafetería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 19,
+    "business_id": 5,
+    "name": "Latte",
+    "price": 5000,
+    "description": "Latte artesanal",
+    "category": "Cafetería",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 20,
+    "business_id": 5,
+    "name": "Pastel",
+    "price": 4000,
+    "description": "Pastel casero",
+    "category": "Cafetería",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 21,
+    "business_id": 5,
+    "name": "Café Tinto",
+    "price": 2000,
+    "description": "Café colombiano",
+    "category": "Cafetería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 22,
+    "business_id": 6,
+    "name": "Aceite 1L",
+    "price": 8500,
+    "description": "Aceite de cocina",
+    "category": "Tienda de Abarrotes",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 23,
+    "business_id": 6,
+    "name": "Frijoles 500g",
+    "price": 3200,
+    "description": "Frijoles rojos",
+    "category": "Tienda de Abarrotes",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 24,
+    "business_id": 6,
+    "name": "Azúcar 1kg",
+    "price": 2800,
+    "description": "Azúcar blanca",
+    "category": "Tienda de Abarrotes",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 25,
+    "business_id": 7,
+    "name": "Juguete para Mascota",
+    "price": 12000,
+    "description": "Juguete interactivo",
+    "category": "Veterinaria",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 26,
+    "business_id": 7,
+    "name": "Correa",
+    "price": 15000,
+    "description": "Correa ajustable",
+    "category": "Veterinaria",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 27,
+    "business_id": 7,
+    "name": "Alimento para Perro 15kg",
+    "price": 85000,
+    "description": "Alimento premium",
+    "category": "Veterinaria",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 28,
+    "business_id": 8,
+    "name": "Azúcar 1kg",
+    "price": 2800,
+    "description": "Azúcar blanca",
+    "category": "Tienda de Abarrotes",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 29,
+    "business_id": 8,
+    "name": "Arroz 1kg",
+    "price": 3500,
+    "description": "Arroz premium",
+    "category": "Tienda de Abarrotes",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 30,
+    "business_id": 8,
+    "name": "Aceite 1L",
+    "price": 8500,
+    "description": "Aceite de cocina",
+    "category": "Tienda de Abarrotes",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 31,
+    "business_id": 8,
+    "name": "Frijoles 500g",
+    "price": 3200,
+    "description": "Frijoles rojos",
+    "category": "Tienda de Abarrotes",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 32,
+    "business_id": 8,
+    "name": "Sal 500g",
+    "price": 1500,
+    "description": "Sal refinada",
+    "category": "Tienda de Abarrotes",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 33,
+    "business_id": 9,
+    "name": "Yogurt",
+    "price": 2800,
+    "description": "Yogurt natural",
+    "category": "Supermercado",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 34,
+    "business_id": 9,
+    "name": "Pan Tajado",
+    "price": 2500,
+    "description": "Pan de molde",
+    "category": "Supermercado",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 35,
+    "business_id": 9,
+    "name": "Leche 1L",
+    "price": 4500,
+    "description": "Leche entera",
+    "category": "Supermercado",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1563636619-914057cff423?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 36,
+    "business_id": 10,
+    "name": "Bandeja Paisa",
+    "price": 25000,
+    "description": "Plato típico antioqueño",
+    "category": "Restaurante",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 37,
+    "business_id": 10,
+    "name": "Salchipapa",
+    "price": 8000,
+    "description": "Salchipapa especial",
+    "category": "Restaurante",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 38,
+    "business_id": 10,
+    "name": "Pizza Personal",
+    "price": 12000,
+    "description": "Pizza mediana",
+    "category": "Restaurante",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 39,
+    "business_id": 10,
+    "name": "Sancocho",
+    "price": 18000,
+    "description": "Sopa tradicional",
+    "category": "Restaurante",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 40,
+    "business_id": 10,
+    "name": "Hamburguesa",
+    "price": 15000,
+    "description": "Hamburguesa artesanal",
+    "category": "Restaurante",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 41,
+    "business_id": 11,
+    "name": "Acetaminofén",
+    "price": 5000,
+    "description": "Analgésico 500mg",
+    "category": "Farmacia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 42,
+    "business_id": 11,
+    "name": "Jabón Antibacterial",
+    "price": 2500,
+    "description": "Jabón líquido",
+    "category": "Farmacia",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 43,
+    "business_id": 11,
+    "name": "Alcohol",
+    "price": 3500,
+    "description": "Alcohol antiséptico 500ml",
+    "category": "Farmacia",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 44,
+    "business_id": 12,
+    "name": "Pandebono",
+    "price": 500,
+    "description": "Pandebono artesanal",
+    "category": "Panadería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 45,
+    "business_id": 12,
+    "name": "Pan Integral",
+    "price": 3000,
+    "description": "Pan integral 500g",
+    "category": "Panadería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 46,
+    "business_id": 12,
+    "name": "Rosca",
+    "price": 800,
+    "description": "Rosca dulce",
+    "category": "Panadería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 47,
+    "business_id": 13,
+    "name": "Café Tinto",
+    "price": 2000,
+    "description": "Café colombiano",
+    "category": "Cafetería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 48,
+    "business_id": 13,
+    "name": "Latte",
+    "price": 5000,
+    "description": "Latte artesanal",
+    "category": "Cafetería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 49,
+    "business_id": 13,
+    "name": "Té Verde",
+    "price": 3500,
+    "description": "Té verde natural",
+    "category": "Cafetería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 50,
+    "business_id": 13,
+    "name": "Cappuccino",
+    "price": 4500,
+    "description": "Cappuccino italiano",
+    "category": "Cafetería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 51,
+    "business_id": 14,
+    "name": "Arroz 1kg",
+    "price": 3500,
+    "description": "Arroz premium",
+    "category": "Tienda de Abarrotes",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 52,
+    "business_id": 14,
+    "name": "Azúcar 1kg",
+    "price": 2800,
+    "description": "Azúcar blanca",
+    "category": "Tienda de Abarrotes",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 53,
+    "business_id": 14,
+    "name": "Aceite 1L",
+    "price": 8500,
+    "description": "Aceite de cocina",
+    "category": "Tienda de Abarrotes",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 54,
+    "business_id": 15,
+    "name": "Correa",
+    "price": 15000,
+    "description": "Correa ajustable",
+    "category": "Veterinaria",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 55,
+    "business_id": 15,
+    "name": "Alimento para Gato 7kg",
+    "price": 45000,
+    "description": "Alimento balanceado",
+    "category": "Veterinaria",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 56,
+    "business_id": 15,
+    "name": "Juguete para Mascota",
+    "price": 12000,
+    "description": "Juguete interactivo",
+    "category": "Veterinaria",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 57,
+    "business_id": 15,
+    "name": "Shampoo para Mascotas",
+    "price": 18000,
+    "description": "Shampoo hipoalergénico",
+    "category": "Veterinaria",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 58,
+    "business_id": 15,
+    "name": "Alimento para Perro 15kg",
+    "price": 85000,
+    "description": "Alimento premium",
+    "category": "Veterinaria",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 59,
+    "business_id": 16,
+    "name": "Nachos",
+    "price": 11000,
+    "description": "Nachos con queso",
+    "category": "Comidas Rápidas",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 60,
+    "business_id": 16,
+    "name": "Empanadas",
+    "price": 3000,
+    "description": "Empanadas de carne",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 61,
+    "business_id": 16,
+    "name": "Papa Rellena",
+    "price": 10000,
+    "description": "Papa rellena de carne",
+    "category": "Comidas Rápidas",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 62,
+    "business_id": 16,
+    "name": "Arepa Rellena",
+    "price": 6000,
+    "description": "Arepa con queso y huevo",
+    "category": "Comidas Rápidas",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1603123853887-a92fafb7809f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 63,
+    "business_id": 16,
+    "name": "Perro Caliente",
+    "price": 8000,
+    "description": "Perro caliente especial",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1619740452663-6b4b8723c6b3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 64,
+    "business_id": 17,
+    "name": "Arepa Rellena",
+    "price": 6000,
+    "description": "Arepa con queso y huevo",
+    "category": "Comidas Rápidas",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1603123853887-a92fafb7809f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 65,
+    "business_id": 17,
+    "name": "Nachos",
+    "price": 11000,
+    "description": "Nachos con queso",
+    "category": "Comidas Rápidas",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 66,
+    "business_id": 17,
+    "name": "Perro Caliente",
+    "price": 8000,
+    "description": "Perro caliente especial",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1619740452663-6b4b8723c6b3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 67,
+    "business_id": 17,
+    "name": "Alitas de Pollo",
+    "price": 15000,
+    "description": "Alitas BBQ o Buffalo",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 68,
+    "business_id": 17,
+    "name": "Papa Rellena",
+    "price": 10000,
+    "description": "Papa rellena de carne",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 69,
+    "business_id": 18,
+    "name": "Papa Rellena",
+    "price": 10000,
+    "description": "Papa rellena de carne",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 70,
+    "business_id": 18,
+    "name": "Alitas de Pollo",
+    "price": 15000,
+    "description": "Alitas BBQ o Buffalo",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 71,
+    "business_id": 18,
+    "name": "Hamburguesa Clásica",
+    "price": 12000,
+    "description": "Hamburguesa con papas",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 72,
+    "business_id": 19,
+    "name": "Pizza Cuatro Quesos",
+    "price": 25000,
+    "description": "Pizza con cuatro tipos de queso",
+    "category": "Pizzería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 73,
+    "business_id": 19,
+    "name": "Pizza de Pollo BBQ",
+    "price": 23000,
+    "description": "Pizza con pollo y salsa BBQ",
+    "category": "Pizzería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 74,
+    "business_id": 19,
+    "name": "Pizza Pepperoni",
+    "price": 22000,
+    "description": "Pizza con pepperoni y queso",
+    "category": "Pizzería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 75,
+    "business_id": 19,
+    "name": "Pizza Vegetariana",
+    "price": 19000,
+    "description": "Pizza con verduras frescas",
+    "category": "Pizzería",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 76,
+    "business_id": 19,
+    "name": "Pizza Margherita",
+    "price": 18000,
+    "description": "Pizza clásica con tomate, mozzarella y albahaca",
+    "category": "Pizzería",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 77,
+    "business_id": 20,
+    "name": "Pizza de Pollo BBQ",
+    "price": 23000,
+    "description": "Pizza con pollo y salsa BBQ",
+    "category": "Pizzería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 78,
+    "business_id": 20,
+    "name": "Pizza Cuatro Quesos",
+    "price": 25000,
+    "description": "Pizza con cuatro tipos de queso",
+    "category": "Pizzería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 79,
+    "business_id": 20,
+    "name": "Pizza Napolitana",
+    "price": 21000,
+    "description": "Pizza estilo italiano tradicional",
+    "category": "Pizzería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 80,
+    "business_id": 21,
+    "name": "Chorizo con Arepa",
+    "price": 7000,
+    "description": "Chorizo parrillero",
+    "category": "Comidas Rápidas",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1603123853887-a92fafb7809f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 81,
+    "business_id": 21,
+    "name": "Perro Caliente",
+    "price": 8000,
+    "description": "Perro caliente especial",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1619740452663-6b4b8723c6b3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 82,
+    "business_id": 21,
+    "name": "Empanadas",
+    "price": 3000,
+    "description": "Empanadas de carne",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 83,
+    "business_id": 21,
+    "name": "Alitas de Pollo",
+    "price": 15000,
+    "description": "Alitas BBQ o Buffalo",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 84,
+    "business_id": 22,
+    "name": "Hamburguesa Clásica",
+    "price": 12000,
+    "description": "Hamburguesa con papas",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 85,
+    "business_id": 22,
+    "name": "Alitas de Pollo",
+    "price": 15000,
+    "description": "Alitas BBQ o Buffalo",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 86,
+    "business_id": 22,
+    "name": "Empanadas",
+    "price": 3000,
+    "description": "Empanadas de carne",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 87,
+    "business_id": 22,
+    "name": "Perro Caliente",
+    "price": 8000,
+    "description": "Perro caliente especial",
+    "category": "Comidas Rápidas",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1619740452663-6b4b8723c6b3?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 88,
+    "business_id": 22,
+    "name": "Chorizo con Arepa",
+    "price": 7000,
+    "description": "Chorizo parrillero",
+    "category": "Comidas Rápidas",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1603123853887-a92fafb7809f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 89,
+    "business_id": 23,
+    "name": "Pizza Margherita",
+    "price": 18000,
+    "description": "Pizza clásica con tomate, mozzarella y albahaca",
+    "category": "Pizzería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 90,
+    "business_id": 23,
+    "name": "Pizza Hawaiana",
+    "price": 20000,
+    "description": "Pizza con jamón y piña",
+    "category": "Pizzería",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 91,
+    "business_id": 23,
+    "name": "Pizza Cuatro Quesos",
+    "price": 25000,
+    "description": "Pizza con cuatro tipos de queso",
+    "category": "Pizzería",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 92,
+    "business_id": 23,
+    "name": "Pizza Familiar",
+    "price": 35000,
+    "description": "Pizza grande para compartir",
+    "category": "Pizzería",
+    "available": false,
+    "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 93,
+    "business_id": 23,
+    "name": "Pizza Napolitana",
+    "price": 21000,
+    "description": "Pizza estilo italiano tradicional",
+    "category": "Pizzería",
+    "available": true,
+    "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=400&fit=crop"
+  }
+]

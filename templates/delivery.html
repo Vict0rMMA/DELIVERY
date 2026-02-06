@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Local - MVP</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        .content-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 968px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .sidebar {
+            background: var(--dark-card);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.1);
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: #1a1a1a;
+            border-radius: 10px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--gold-gradient);
+            border-radius: 10px;
+        }
+        .sidebar h3 {
+            margin: 0 0 1.5rem 0;
+            color: #D4AF37;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #D4AF37;
+            padding-bottom: 1rem;
+        }
+        .main-content {
+            background: var(--dark-card);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.1);
+        }
+        .business-details-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #D4AF37;
+        }
+        .business-details-header h3 {
+            margin: 0 0 0.5rem 0;
+            color: #D4AF37;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .business-details-header p {
+            margin: 0;
+            color: #b8b8b8;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .product-card-modern {
+            background: var(--darker-card);
+            border-radius: 12px;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .product-card-modern:hover {
+            border-color: #D4AF37;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+        }
+        .product-card-modern h4 {
+            margin: 0.5rem 0;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+        .product-card-modern .price {
+            color: #D4AF37;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        .order-form-modern {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .order-form-modern h3 {
+            margin: 0 0 2rem 0;
+            color: #D4AF37;
+            font-size: 1.8rem;
+            text-align: center;
+            font-weight: 700;
+        }
+        .form-group-modern {
+            margin-bottom: 1.5rem;
+        }
+        .form-group-modern label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #D4AF37;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-group-modern input,
+        .form-group-modern select {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--darker-card);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+            color: var(--text-dark);
+        }
+        .form-group-modern input:focus,
+        .form-group-modern select:focus {
+            outline: none;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        .form-group-modern input::placeholder {
+            color: #888888;
+        }
+        .selected-products-modern {
+            background: var(--darker-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .selected-products-modern h4 {
+            margin: 0 0 1rem 0;
+            color: #D4AF37;
+        }
+        .selected-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-light);
+        }
+        .selected-item:last-child {
+            border-bottom: none;
+        }
+        .order-total-modern {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--darker-card);
+            border: 2px solid #D4AF37;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+        .order-total-modern .label {
+            font-size: 1rem;
+            color: #b8b8b8;
+        }
+        .order-total-modern .amount {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+            color: #D4AF37;
+        }
+        .btn-modern {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--gold-gradient);
+            color: var(--dark-bg);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        .btn-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+        .map-section {
+            background: var(--dark-card);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.1);
+            margin-top: 2rem;
+        }
+        .map-section h3 {
+            margin: 0 0 1.5rem 0;
+            color: #D4AF37;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        #map {
+            height: 500px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            border: 4px solid white;
+        }
+        
+        /* Estilos adicionales para el mapa */
+        .leaflet-container {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .custom-popup .leaflet-popup-content-wrapper {
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            padding: 0;
+        }
+        
+        .custom-popup .leaflet-popup-content {
+            margin: 0;
+            padding: 0;
+        }
+        
+        .leaflet-control-zoom {
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .leaflet-control-zoom a {
+            background: white;
+            color: #2d3436;
+            border: none;
+            width: 42px;
+            height: 42px;
+            line-height: 42px;
+            font-size: 20px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .leaflet-control-zoom a:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .leaflet-control-scale {
+            background: rgba(255,255,255,0.95);
+            border: none;
+            border-radius: 8px;
+            padding: 6px 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>🚚 MVP Delivery Local</h1>
+            <div class="nav-links">
+                <a href="/">Inicio</a>
+                <a href="/delivery" class="active">Delivery</a>
+                <a href="/jumbo">Productos Jumbo</a>
+                <button class="cart-icon-btn" onclick="toggleDeliveryCart()" style="background: rgba(212, 175, 55, 0.2); border: 2px solid #D4AF37; color: #D4AF37; padding: 0.5rem 1rem; border-radius: 25px; cursor: pointer; font-size: 1.1rem; position: relative; transition: all 0.3s;">
+                    🛒 <span class="cart-badge" id="delivery-cart-badge" style="background: #ff4444; color: white; border-radius: 50%; padding: 0.2rem 0.5rem; font-size: 0.8rem; font-weight: bold; margin-left: 0.3rem;">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h2>Pedidos de Negocios Locales</h2>
+            <p>Selecciona un negocio y realiza tu pedido</p>
+        </div>
+
+        <div class="content-grid">
+            <div class="sidebar">
+                <h3>🏪 Negocios Disponibles</h3>
+                <div id="businesses-list"></div>
+            </div>
+
+            <div class="main-content">
+                <div id="business-details" style="display: none;">
+                    <div class="business-details-header">
+                        <h3 id="business-name"></h3>
+                        <p id="business-info"></p>
+                    </div>
+                    <div class="products-grid" id="products-list"></div>
+                </div>
+
+                <div id="order-form" style="display: none;">
+                    <div class="order-form-modern">
+                        <h3>📝 Crear Pedido</h3>
+                        <form id="order-form-element">
+                            <div class="form-group-modern">
+                                <label>Nombre Completo *</label>
+                                <input type="text" id="customer-name" placeholder="Ej: Juan Pérez" required>
+                            </div>
+                            <div class="form-group-modern">
+                                <label>Teléfono *</label>
+                                <input type="tel" id="customer-phone" placeholder="Ej: +57 300 1234567" required>
+                            </div>
+                            <div class="form-group-modern">
+                                <label>Dirección de Entrega *</label>
+                                <input type="text" id="customer-address" placeholder="Ej: Calle 50 #30-20, Medellín" required>
+                            </div>
+                            <div class="form-group-modern">
+                                <label>Método de Pago *</label>
+                                <select id="payment-method" required>
+                                    <option value="efectivo">💵 Efectivo (Paga al recibir)</option>
+                                    <option value="tarjeta">💳 Tarjeta (Pago inmediato)</option>
+                                </select>
+                            </div>
+                            <div class="selected-products-modern" id="selected-products">
+                                <h4>🛒 Productos Seleccionados</h4>
+                                <p style="color: #636e72; text-align: center; padding: 1rem;">No hay productos seleccionados</p>
+                            </div>
+                            <div class="order-total-modern">
+                                <div class="label">Total a Pagar</div>
+                                <div class="amount">$<span id="order-total">0</span></div>
+                            </div>
+                            <button type="submit" class="btn-modern">✅ Crear Pedido</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-section">
+            <h3>🗺️ Mapa de Negocios</h3>
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <!-- Panel del Carrito de Delivery -->
+    <div id="delivery-cart-sidebar" class="cart-sidebar" style="position: fixed; right: -400px; top: 0; width: 400px; height: 100vh; background: var(--dark-card); border-left: 2px solid #D4AF37; box-shadow: -4px 0 20px rgba(212, 175, 55, 0.2); z-index: 2000; transition: right 0.3s ease; display: flex; flex-direction: column;">
+        <div class="cart-header" style="padding: 1.5rem; border-bottom: 2px solid #2a2a2a; display: flex; justify-content: space-between; align-items: center; background: var(--darker-card); border-top: 4px solid #D4AF37; color: var(--text-dark);">
+            <h2 style="margin: 0; color: #D4AF37; font-size: 1.5rem;">🛒 Mi Pedido</h2>
+            <button class="close-cart-btn" onclick="toggleDeliveryCart()" style="background: none; border: none; color: #D4AF37; font-size: 2rem; cursor: pointer; padding: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; transition: all 0.3s;">×</button>
+        </div>
+        <div class="cart-content" id="delivery-cart-content" style="flex: 1; overflow-y: auto; padding: 1rem; background: var(--dark-card);">
+            <div class="cart-empty" id="delivery-cart-empty" style="text-align: center; padding: 3rem 1rem; color: #b8b8b8;">
+                <p>Tu pedido está vacío</p>
+                <p style="color: #888; font-size: 0.9rem;">Agrega productos para comenzar</p>
+            </div>
+            <div class="cart-items" id="delivery-cart-items"></div>
+        </div>
+        <div class="cart-footer" id="delivery-cart-footer" style="display: none; padding: 1.5rem; border-top: 2px solid #2a2a2a; background: var(--darker-card);">
+            <div class="cart-total" style="font-size: 1.5rem; margin-bottom: 1rem; text-align: center; color: #D4AF37;">
+                <strong>Total: $<span id="delivery-cart-total">0</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="createOrderFromCart()" style="width: 100%; padding: 1rem; background: var(--gold-gradient); color: var(--dark-bg); border: none; border-radius: 8px; font-weight: 700; font-size: 1.1rem; cursor: pointer; margin-bottom: 0.5rem; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);">Crear Pedido</button>
+            <button class="clear-cart-btn" onclick="clearDeliveryCart()" style="width: 100%; padding: 0.8rem; background: #ff4444; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">Vaciar Carrito</button>
+        </div>
+    </div>
+    <div id="delivery-cart-overlay" class="cart-overlay" onclick="toggleDeliveryCart()" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1500;"></div>
+
+    <script src="/static/alerts.js"></script>
+    <script src="/static/delivery.js"></script>
+    <script>
+        // Funciones del carrito de delivery
+        function toggleDeliveryCart() {
+            const sidebar = document.getElementById('delivery-cart-sidebar');
+            const overlay = document.getElementById('delivery-cart-overlay');
+            
+            sidebar.style.right = sidebar.style.right === '0px' ? '-400px' : '0px';
+            overlay.style.display = overlay.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        function updateCartBadge() {
+            const badge = document.getElementById('delivery-cart-badge');
+            if (badge) {
+                const totalItems = selectedProducts.reduce((sum, p) => sum + p.quantity, 0);
+                badge.textContent = totalItems;
+                badge.style.display = totalItems > 0 ? 'inline-block' : 'none';
+            }
+            updateDeliveryCartUI();
+        }
+        
+        function updateDeliveryCartUI() {
+            const cartItems = document.getElementById('delivery-cart-items');
+            const cartEmpty = document.getElementById('delivery-cart-empty');
+            const cartFooter = document.getElementById('delivery-cart-footer');
+            const cartTotal = document.getElementById('delivery-cart-total');
+            
+            if (!cartItems) return;
+            
+            if (selectedProducts.length === 0) {
+                cartEmpty.style.display = 'block';
+                cartItems.innerHTML = '';
+                cartFooter.style.display = 'none';
+            } else {
+                cartEmpty.style.display = 'none';
+                cartFooter.style.display = 'block';
+                
+                const total = selectedProducts.reduce((sum, p) => sum + (p.price * p.quantity), 0);
+                if (cartTotal) cartTotal.textContent = total.toLocaleString();
+                
+                cartItems.innerHTML = '';
+                selectedProducts.forEach((item, index) => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'cart-item';
+                    itemDiv.style.cssText = 'display: flex; gap: 1rem; padding: 1rem; border-bottom: 1px solid #2a2a2a; align-items: center; background: var(--darker-card); border-radius: 8px; margin-bottom: 0.5rem;';
+                    itemDiv.innerHTML = `
+                        <div class="cart-item-info" style="flex: 1;">
+                            <div class="cart-item-name" style="font-weight: 600; margin-bottom: 0.3rem; font-size: 0.95rem; color: #ffffff;">${item.name}</div>
+                            <div class="cart-item-price" style="color: #D4AF37; font-weight: 700; font-size: 1.1rem;">$${(item.price * item.quantity).toLocaleString()}</div>
+                            <div class="cart-item-quantity" style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                                <button class="quantity-btn" onclick="updateDeliveryQuantity(${index}, -1)" style="background: var(--darker-card); border: 1px solid #2a2a2a; color: #D4AF37; width: 30px; height: 30px; border-radius: 5px; cursor: pointer; font-weight: bold;">-</button>
+                                <span class="quantity-value" style="min-width: 30px; text-align: center; font-weight: 600; color: #ffffff;">${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateDeliveryQuantity(${index}, 1)" style="background: var(--darker-card); border: 1px solid #2a2a2a; color: #D4AF37; width: 30px; height: 30px; border-radius: 5px; cursor: pointer; font-weight: bold;">+</button>
+                            </div>
+                        </div>
+                        <button class="remove-item-btn" onclick="removeDeliveryProduct(${index})" style="background: #ff4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; font-size: 0.85rem;">Eliminar</button>
+                    `;
+                    cartItems.appendChild(itemDiv);
+                });
+            }
+        }
+        
+        function updateDeliveryQuantity(index, change) {
+            if (selectedProducts[index]) {
+                selectedProducts[index].quantity += change;
+                if (selectedProducts[index].quantity <= 0) {
+                    selectedProducts.splice(index, 1);
+                }
+                updateSelectedProducts();
+                updateOrderTotal();
+                updateCartBadge();
+            }
+        }
+        
+        function removeDeliveryProduct(index) {
+            selectedProducts.splice(index, 1);
+            updateSelectedProducts();
+            updateOrderTotal();
+            updateCartBadge();
+        }
+        
+        function clearDeliveryCart() {
+            if (typeof showConfirm !== 'undefined') {
+                showConfirm(
+                    '¿Estás seguro de vaciar el carrito?',
+                    'Vaciar Carrito',
+                    () => {
+                        selectedProducts = [];
+                        updateSelectedProducts();
+                        updateOrderTotal();
+                        updateCartBadge();
+                        if (typeof showNotification !== 'undefined') {
+                            showNotification('Carrito vaciado');
+                        }
+                    }
+                );
+            } else {
+                if (confirm('¿Estás seguro de vaciar el carrito?')) {
+                    selectedProducts = [];
+                    updateSelectedProducts();
+                    updateOrderTotal();
+                    updateCartBadge();
+                }
+            }
+        }
+        
+        function createOrderFromCart() {
+            if (selectedProducts.length === 0) {
+                if (typeof showAlert !== 'undefined') {
+                    showAlert('Tu carrito está vacío', 'warning', 'Carrito Vacío');
+                }
+                return;
+            }
+            // Scroll al formulario de pedido
+            document.getElementById('order-form').scrollIntoView({ behavior: 'smooth' });
+            toggleDeliveryCart();
+        }
+        
+        // Mostrar notificación
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                right: 20px;
+                background: var(--dark-card);
+                border: 2px solid #D4AF37;
+                color: #D4AF37;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+                z-index: 10000;
+                animation: slideInRight 0.3s ease;
+                font-weight: 600;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // Inicializar badge al cargar
+        if (typeof selectedProducts !== 'undefined') {
+            updateCartBadge();
+        }
+    </script>
+    <style>
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+        .cart-icon-btn:hover {
+            background: var(--gold-gradient) !important;
+            color: var(--dark-bg) !important;
+            border-color: #D4AF37 !important;
+        }
+    </style>
+</body>
+</html>
+
